@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Catch The Ball Game</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+        }
+        #player {
+            width: 100px;
+            height: 20px;
+            background: blue;
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+        }
+        #ball {
+            width: 30px;
+            height: 30px;
+            background: red;
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            left: 50%;
+        }
+        #score {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 25px;
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+<div id="score">Score: 0</div>
+<div id="player"></div>
+<div id="ball"></div>
+
+<script>
+    let player = document.getElementById("player");
+    let ball = document.getElementById("ball");
+    let scoreDisplay = document.getElementById("score");
+
+    let playerX = window.innerWidth / 2;
+    let ballX = Math.random() * window.innerWidth;
+    let ballY = 0;
+    let score = 0;
+
+    document.addEventListener("keydown", (e) => {
+        if(e.key === "ArrowLeft" && playerX > 0) playerX -= 30;
+        if(e.key === "ArrowRight" && playerX < window.innerWidth - 100) playerX += 30;
+        player.style.left = playerX + "px";
+    });
+
+    function updateGame() {
+        ballY += 5;
+        ball.style.top = ballY + "px";
+        ball.style.left = ballX + "px";
+
+        // Check Catch
+        if(ballY > window.innerHeight - 60) {
+            if(ballX > playerX - 20 && ballX < playerX + 120) {
+                score++;
+                scoreDisplay.innerHTML = "Score: " + score;
+            }
+            ballY = 0;
+            ballX = Math.random() * window.innerWidth;
+        }
+
+        requestAnimationFrame(updateGame);
+    }
+
+    updateGame();
+</script>
+
+</body>
+</html>
